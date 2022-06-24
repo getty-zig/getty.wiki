@@ -1,5 +1,3 @@
-# Installation
-
 ## Manual
 
 1. Add Getty to your project:
