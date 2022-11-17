@@ -1,29 +1,3 @@
-## Manual
-
-1. Add Getty to your project:
-
-    ```
-    git clone https://github.com/getty-zig/getty lib/getty
-    ```
-
-2. Add the following to `build.zig`:
-
-    ```diff
-    const std = @import("std");
-
-    pub fn build(b: *std.build.Builder) void {
-        ...
-
-        const exe = b.addExecutable("my-project", "src/main.zig");
-        exe.setTarget(target);
-        exe.setBuildMode(mode);
-    +   exe.addPackagePath("getty", "lib/getty/src/lib.zig");
-        exe.install();
-
-        ...
-    }
-    ```
-
 ## Gyro
 
 1. Add Getty to your project:
@@ -82,6 +56,32 @@
         exe.setTarget(target);
         exe.setBuildMode(mode);
     +   deps.addAllTo(exe);
+        exe.install();
+
+        ...
+    }
+    ```
+
+## Manual
+
+1. Add Getty to your project:
+
+    ```
+    git clone https://github.com/getty-zig/getty lib/getty
+    ```
+
+2. Add the following to `build.zig`:
+
+    ```diff
+    const std = @import("std");
+
+    pub fn build(b: *std.build.Builder) void {
+        ...
+
+        const exe = b.addExecutable("my-project", "src/main.zig");
+        exe.setTarget(target);
+        exe.setBuildMode(mode);
+    +   exe.addPackagePath("getty", "lib/getty/src/lib.zig");
         exe.install();
 
         ...
