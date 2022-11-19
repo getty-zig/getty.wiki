@@ -4,7 +4,6 @@ Project related:
 - [Contributing](https://getty.so/contributing)
 
 Introduction:
-- [[Overview]]
 - [[Value Representation]]
 
 Examples:
