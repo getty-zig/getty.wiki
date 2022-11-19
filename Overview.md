@@ -8,7 +8,7 @@ And it doesn't matter whether you're working with JSON, YAML, or whatever other 
 const std = @import("std");
 const getty = @import("getty");
 
-const BoolSerializer = struct {
+const OppositeSerializer = struct {
     pub usingnamespace getty.Serializer(
         @This(),
         Ok,
@@ -25,12 +25,12 @@ const BoolSerializer = struct {
     const Error = error{};
 
     fn serializeBool(_: @This(), value: bool) Error!Ok {
-        std.debug.print("{}\n", .{if (value) 1 else 0});
+        std.debug.print("{}\n", .{!value});
     }
 };
 
 pub fn main() anyerror!void {
-    const s = (BoolSerializer{}).serializer();
+    const s = (OppositeSerializer{}).serializer();
 
     try getty.serialize(true, s);
     try getty.serialize(false, s);
@@ -42,8 +42,8 @@ pub fn main() anyerror!void {
 
 ```sh
 $ zig build run
-1
-0
-1
-0
+false
+true
+false
+true
 ```
