@@ -1,9 +1,5 @@
-Project related:
-- [Website](https://getty.so/)
+Project:
+- [Website](https://getty.so)
 - [[Installation]]
 - [Contributing](https://getty.so/contributing)
-
-Introduction:
-- [[Value Representation]]
-
-Examples:
+- [API Reference](https://docs.getty.so)
