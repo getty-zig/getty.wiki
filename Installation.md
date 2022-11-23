@@ -81,7 +81,7 @@
         const exe = b.addExecutable("my-project", "src/main.zig");
         exe.setTarget(target);
         exe.setBuildMode(mode);
-    +   exe.addPackagePath("getty", "lib/getty/src/lib.zig");
+    +   exe.addPackagePath("getty", "lib/getty/src/getty.zig");
         exe.install();
 
         ...
